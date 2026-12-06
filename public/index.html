@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b24">
+  <title>Ёлка Oxygen</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main id="tv" class="tv" hidden>
+    <h1 class="tv-title">Ёлка Oxygen</h1>
+    <div class="tree-stage">
+      <img class="tree-art" src="/tree.webp" alt="">
+      <div id="decorations" aria-hidden="true"></div>
+    </div>
+    <figure class="frost">
+      <figcaption class="frost-note">Не хулигань, а то дедушка мороз не принесет подарок</figcaption>
+      <div class="frost-character">
+        <img src="/ded-moroz.webp" width="640" height="960" alt="Дед Мороз в красной шубе с посохом">
+      </div>
+    </figure>
+    <section class="tv-copy">
+      <p class="tv-intro">Добавьте игрушку</p>
+      <a class="join" id="join" href="/play" target="_blank" rel="noopener">
+        <img id="qr" alt="" width="160" height="160">
+        <span>Сканируйте QR‑код<span class="join-caption">и выберите игрушку</span></span>
+      </a>
+      <p id="tv-status" class="connection" role="status"></p>
+    </section>
+  </main>
+  <main id="phone" class="phone" hidden>
+    <header id="picker-heading">
+      <p class="eyebrow">Ёлка Oxygen</p>
+      <h1>Выберите<br>свою игрушку</h1>
+      <p>Коснись игрушки, чтобы повесить её на ёлку</p>
+    </header>
+    <p id="phone-status" class="phone-status" role="status"></p>
+    <div id="picker" class="picker" aria-label="27 игрушек"></div>
+    <section id="done" class="done" hidden>
+      <img id="chosen" class="chosen" alt="">
+      <h2>Игрушка уже на ёлке!</h2>
+      <p>Посмотрите на телевизор.</p>
+      <a class="continue" href="/">Продолжить</a>
+    </section>
+  </main>
+</body>
+</html>

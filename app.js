@@ -2,11 +2,28 @@ import {collection, ornament} from './ornaments.js';
 import {treeLayout} from './layout.js';
 
 const select = (id) => document.getElementById(id);
-const play = location.pathname.startsWith('/play');
+const play = new URLSearchParams(location.search).get('play') === '1';
+
+const api = 'https://oxygen-advent-sync.shtabnoy96.chatgpt.site';
+function sendSelection(toy, timeout = 8000) {
+  const key = 'oxygen-advent-guest';
+  let guest = localStorage.getItem(key);
+  if (!guest) {
+    guest = crypto.randomUUID();
+    localStorage.setItem(key, guest);
+  }
+  return fetch(api + '/api/selection', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({guest, toy}),
+    signal: AbortSignal.timeout(timeout)
+  });
+}
+
 
 function showTV() {
   select('tv').hidden = false;
-  select('qr').src = '/qr.svg';
+  select('qr').src = './qr.svg';
   const decorations = select('decorations');
   const shown = new Map();
   let first = true;
@@ -43,7 +60,7 @@ function showTV() {
 
   async function refresh() {
     try {
-      const response = await fetch('/api/tree', {cache: 'no-store', signal: AbortSignal.timeout(6000)});
+      const response = await fetch(api + '/api/tree', {cache: 'no-store', signal: AbortSignal.timeout(6000)});
       if (!response.ok) throw new Error('tree unavailable');
       paint((await response.json()).entries);
       select('tv-status').textContent = '';
@@ -76,10 +93,7 @@ function showPhone() {
     buttons.forEach((button) => { button.disabled = true; });
     status.textContent = 'Вешаем игрушку…';
     try {
-      const response = await fetch('/api/hang', {
-        method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({toy: id}), signal: AbortSignal.timeout(8000)
-      });
+      const response = await sendSelection(id);
       if (!response.ok) throw new Error('hang failed');
       finish((await response.json()).toy, true);
     } catch {
@@ -108,7 +122,7 @@ function showPhone() {
 
   async function connect() {
     try {
-      const result = await fetch('/api/me', {signal: AbortSignal.timeout(5000), cache: 'no-store'});
+      const result = await sendSelection(undefined, 5000);
       if (!result.ok) throw new Error('session unavailable');
       const {toy} = await result.json();
       if (toy) { finish(toy); return; }
